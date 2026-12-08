@@ -5,7 +5,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2605.23819-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2605.23819) **Paper:** [arxiv.org/abs/2605.23819](https://arxiv.org/abs/2605.23819)
 
 <p align="center">
-  <img src="figs/fig1.png" width="650" alt="JEMs trained along the generative-discriminative continuum (alpha from 0 to 1) and the six human-alignment benchmarks">
+  <img src="figs/fig1.png" width="420" alt="JEMs trained along the generative-discriminative continuum (alpha from 0 to 1) and the six human-alignment benchmarks">
 </p>
 
 ## Overview
@@ -20,10 +20,9 @@ This repository contains the code to train the JEMs. It builds on the original [
 | `train_ebm_imagenet.py` | Latent-space JEM training on ImageNet (frozen Stable Diffusion VAE) |
 | `wideresnet.py` | Wide ResNet energy function for CIFAR-10 and Gloss |
 | `wideresnet_vae.py` | Wide ResNet energy function for VAE latents |
-| `wideresnet_transform.py` | U-Net/transformer backbone (not used by the scripts above) |
+| `wideresnet_transform.py` | U-Net/transformer backbone |
 | `vae_kl.py` | Frozen [`stabilityai/sd-vae-ft-mse`](https://huggingface.co/stabilityai/sd-vae-ft-mse) wrapper |
 | `gloss_dataset.py`, `imagenet_dataset.py` | Dataset loaders |
-| `norms.py`, `plot_utils.py` | Normalization layers and training-curve plots |
 
 ## Setup
 
@@ -51,7 +50,7 @@ The loss is set by `α`, which goes from 0 (discriminative, `p(y|x)`) to 1 (gene
 --p_x_weight α  --p_y_given_x_weight 1-α
 ```
 
-When both weights are non-zero, the generative loss is rescaled by the ratio of the two losses' gradient norms, so both terms have a similar scale. Each run writes `params.txt`, `best_valid_ckpt.pt` (best validation accuracy), `last_ckpt.pt` and training curves to `--save_dir`. Pixel-space runs with `α > 0` also save `best_fid_model_ckpt.pt` (lowest FID).
+When both weights are non-zero, the generative loss is rescaled by the ratio of the two losses' gradient norms, so both terms have a similar scale.
 
 **CIFAR-10**
 
@@ -93,7 +92,7 @@ python train_ebm_imagenet.py --data_root /path/to/ILSVRC2012 \
   --n_steps 20 --plot_uncond --seed 1 --save_dir ./runs/imagenet/0.5/1
 ```
 
-Images are encoded to `4 × 28 × 28` latents. `--latent_dim` must match the flattened Wide ResNet features: 25088 for `--width 8` and 31360 for `--width 10`. We trained with one large GPU; lower `--batch_size` if it does not fit in memory.
+Images are encoded to `4 × 28 × 28` latents. `--latent_dim` must match the flattened Wide ResNet features: 25088 for `--width 8` and 31360 for `--width 10`.
 
 ## Human-alignment benchmarks
 
