@@ -5,7 +5,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2605.23819-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2605.23819) **Paper:** [arxiv.org/abs/2605.23819](https://arxiv.org/abs/2605.23819)
 
 <p align="center">
-  <img src="figs/fig1.png" width="400" alt="JEMs trained along the generative-discriminative continuum (alpha from 0 to 1) and the six human-alignment benchmarks">
+  <img src="figs/fig1.png" width="320" alt="JEMs trained along the generative-discriminative continuum (alpha from 0 to 1) and the six human-alignment benchmarks">
 </p>
 
 ## Overview
